@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Form Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .success {
+            color: green;
+            font-size: 16px;
+        }
+        input {
+            margin-bottom: 10px;
+            padding: 8px;
+            width: 250px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    <form id="myForm" onsubmit="return validateForm()">
+        <label>Username:</label><br>
+        <input type="text" id="username"><br>
+        <span id="userError" class="error"></span><br>
+
+        <label>Email:</label><br>
+        <input type="text" id="email"><br>
+        <span id="emailError" class="error"></span><br>
+
+        <label>Password:</label><br>
+        <input type="password" id="password"><br>
+        <span id="passError" class="error"></span><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="successMsg" class="success"></p>
+
+    <script>
+        function validateForm() {
+            let username = document.getElementById("username").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value.trim();
+
+            let valid = true;
+
+            // Clear previous errors
+            document.getElementById("userError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("passError").innerText = "";
+            document.getElementById("successMsg").innerText = "";
+
+            // Username validation
+            if (username === "") {
+                document.getElementById("userError").innerText = "Username is required.";
+                valid = false;
+            }
+
+            // Email validation (simple regex)
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (email === "") {
+                document.getElementById("emailError").innerText = "Email is required.";
+                valid = false;
+            } else if (!email.match(emailPattern)) {
+                document.getElementById("emailError").innerText = "Enter a valid email.";
+                valid = false;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                document.getElementById("passError").innerText = "Password must be at least 6 characters.";
+                valid = false;
+            }
+
+            // Success message
+            if (valid) {
+                document.getElementById("successMsg").innerText = "Form submitted successfully!";
+            }
+
+            return valid; // Prevent form submission if invalid
+        }
+    </script>
+</body>
+</html>
